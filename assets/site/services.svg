@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 660 540" fill="none">
+ <defs>
+  <linearGradient id="glass" x1="0" x2="0.9" y1="0.2" y2="0.9">
+   <stop stop-color="#f6fbff"/><stop offset=".46" stop-color="#dce8ff"/><stop offset="1" stop-color="#aec4ff"/>
+  </linearGradient>
+  <linearGradient id="lid" x1=".1" y1="0" x2=".95" y2=".72">
+   <stop stop-color="#7797ff"/><stop offset=".44" stop-color="#416afa"/><stop offset="1" stop-color="#294ad4"/>
+  </linearGradient>
+  <linearGradient id="ink">
+   <stop stop-color="#2549c4"/><stop offset=".46" stop-color="#203ea6"/><stop offset=".51" stop-color="#152e92"/><stop offset=".92" stop-color="#0b1d6b"/><stop offset="1" stop-color="#06205c"/>
+  </linearGradient>
+  <linearGradient id="side">
+   <stop stop-color="#547aff"/><stop offset=".46" stop-color="#3456e5"/><stop offset=".51" stop-color="#2746c9"/><stop offset="1" stop-color="#112c9a"/>
+  </linearGradient>
+  <linearGradient id="edge">
+   <stop stop-color="#d3e2ff"/><stop offset=".48" stop-color="#b3cbff"/><stop offset=".52" stop-color="#86a8f1"/><stop offset="1" stop-color="#b9cffa"/>
+  </linearGradient>
+  <linearGradient id="can">
+   <stop stop-color="#a1b9ff"/><stop offset=".2" stop-color="#758fff"/><stop offset=".65" stop-color="#3554db"/><stop offset="1" stop-color="#152e97"/>
+  </linearGradient>
+  <radialGradient id="aura"><stop stop-color="#9fb4ff" stop-opacity=".48"/><stop offset="1" stop-color="#d4e4ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fade"><stop stop-color="white"/><stop offset=".66" stop-color="white" stop-opacity=".95"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="f"><ellipse cx="330" cy="275" rx="340" ry="265" fill="url(#fade)"/></mask>
+  <pattern id="grid" width="64" height="32" patternUnits="userSpaceOnUse">
+   <path d="m0 0 64 32m0-32L0 32" stroke="#a9bfe6" stroke-width=".76" opacity=".58"/>
+   <circle cx="32" cy="16" r="1.15" fill="#90a9e3"/>
+  </pattern>
+  <filter id="shadow" x="-60%" y="-70%" width="220%" height="260%"><feGaussianBlur stdDeviation="13"/></filter>
+  <filter id="soft" x="-50%" y="-80%" width="200%" height="280%"><feGaussianBlur stdDeviation="5"/></filter>
+  <path id="tile" d="M-137-10-19-69Q0-78 19-69L137-10Q157 0 137 10L19 69Q0 78-19 69L-137 10Q-157 0-137-10Z"/>
+  <path id="wall" d="M-147 0H147V23Q147 28 137 33L19 92Q0 101-19 92L-137 33Q-147 28-147 23Z"/>
+  <g id="base">
+   <use xlink:href="#tile" y="46" fill="#2c54b9" opacity=".25" filter="url(#shadow)"/>
+   <use xlink:href="#wall" fill="url(#edge)" stroke="#7498e7" stroke-width="1.5"/>
+   <use xlink:href="#tile" fill="url(#glass)" stroke="#fff" stroke-width="3"/>
+   <use xlink:href="#tile" transform="scale(.85)" stroke="#98b6f4" stroke-width="1.7" fill="#f3f8ff"/>
+  </g>
+  <g id="dots" fill="#7ef3f4">
+    <circle cx="0" r="3.1"/><circle cx="10" r="3.1"/><circle cx="20" r="3.1"/>
+  </g>
+  <g id="vents" stroke="#0a2373" stroke-width="2.5" stroke-linecap="round">
+    <path d="M0 0v9m6-9v9m6-9v9m6-9v9m6-9v9m6-9v9m6-9v9m6-9v9"/>
+  </g>
+  <g id="layer">
+   <use xlink:href="#wall" fill="url(#ink)"/>
+   <use xlink:href="#tile" fill="url(#lid)" stroke="#8baaff" stroke-width="2"/>
+   <use xlink:href="#dots" transform="matrix(1 .5 0 1 -115 33)"/>
+   <use xlink:href="#vents" transform="matrix(1 -.5 0 1 74 42)"/>
+   <path d="m-135 15 115 58q20 10 40 0l115-58" stroke="#67b6ff" stroke-width="1.5" opacity=".55"/>
+  </g>
+  <g id="cylinder">
+   <path d="M-38 0v16a38 17 0 0 0 76 0V0" fill="url(#can)"/>
+   <ellipse rx="38" ry="17" fill="#93b3ff" stroke="#deebff" stroke-width="1.5"/>
+   <ellipse rx="31" ry="13" fill="url(#lid)"/>
+   <circle cx="-24" cy="20" r="2" fill="#c6fffb"/>
+   <circle cx="-17" cy="22.2" r="2" fill="#c6fffb"/>
+  </g>
+  <g id="cube" stroke-linejoin="round" stroke="#fcffff" stroke-width="1.2">
+   <path d="m0 0-22-11v-24L0-24Z" fill="#6e91ff"/><path d="m0 0 22-11v-24L0-24Z" fill="#3350cf"/>
+   <path d="m0-24 22-11L0-46l-22 11Z" fill="#c5daff"/>
+  </g>
+  <g id="peg"><circle r="6" fill="white" stroke="#476be2" stroke-width="1.6"/><circle r="2.6" fill="#385fec"/></g>
+  <g id="trace">
+   <path d="M329 316 98 200V160m231 156L561 200V152M329 316l-158 79h-60m218-79 160 80h64"/>
+  </g>
+ </defs>
+ <ellipse cx="329" cy="275" rx="328" ry="266" fill="url(#aura)"/>
+ <rect width="660" height="540" fill="url(#grid)" mask="url(#f)"/>
+ <g stroke="#8fa9e1" stroke-width="1.1" stroke-dasharray="4 5">
+   <path d="M34 305 329 452 631 301M33 229 329 82 629 232M55 170 320 38 610 183"/>
+   <path d="m92 319 162 81v58m310-164-149 75v98M330 80V22"/>
+ </g>
+ <use xlink:href="#trace" stroke="#fff" stroke-width="7"/>
+ <use xlink:href="#trace" stroke="#597df5" stroke-width="2.5"/>
+ <g fill="#4a70f7" stroke="white" stroke-width="2">
+  <circle cx="160" cy="231" r="5.4"/><circle cx="490" cy="235.5" r="5.4"/><circle cx="204" cy="378" r="5.4"/><circle cx="461" cy="382" r="5.4"/>
+ </g>
+ <use xlink:href="#peg" x="254" y="458"/><use xlink:href="#peg" x="415" y="467"/><use xlink:href="#peg" x="330" y="40"/>
+ <g transform="translate(98 168)">
+  <use xlink:href="#base" transform="scale(.48)"/>
+  <ellipse rx="38" ry="17" fill="#2337ac" filter="url(#soft)" opacity=".34"/>
+  <use xlink:href="#cylinder" y="-19"/><use xlink:href="#cylinder" y="-39"/><use xlink:href="#cylinder" y="-59"/>
+ </g>
+ <g transform="translate(556 162)">
+  <use xlink:href="#base" transform="scale(.5)"/>
+  <ellipse rx="41" ry="17" fill="#2652a9" opacity=".26" filter="url(#soft)"/>
+  <use xlink:href="#cube" y="-14"/><use xlink:href="#cube" x="-26" y="-1"/><use xlink:href="#cube" x="26" y="-1"/><use xlink:href="#cube" y="12"/><use xlink:href="#cube" y="-29"/>
+ </g>
+ <g transform="translate(329 310)">
+  <use xlink:href="#tile" y="52" fill="#2144b5" opacity=".35" filter="url(#shadow)"/>
+  <use xlink:href="#layer"/>
+  <use xlink:href="#tile" y="-7" fill="#65eaff" stroke="#9affff" stroke-width="3" transform="scale(.92)"/>
+  <use xlink:href="#layer" y="-40"/>
+  <g transform="translate(0 -82)">
+   <use xlink:href="#wall" fill="url(#edge)" opacity=".9"/>
+   <use xlink:href="#tile" fill="url(#glass)" stroke="#fff" stroke-width="2"/>
+   <use xlink:href="#tile" transform="scale(.9)" fill="#638dff" stroke="#5671e4" stroke-width="1"/>
+   <use xlink:href="#dots" transform="matrix(1 .5 0 1 -115 33)"/>
+  </g>
+  <g stroke="#8baaf0" stroke-dasharray="3 4" stroke-width="1.4">
+   <path d="M-130-83v-90m260 90v-90M0-15v-74"/>
+  </g>
+  <use xlink:href="#tile" transform="translate(0 -92) scale(.85)" fill="#2b4fad" opacity=".55" filter="url(#shadow)"/>
+  <g transform="translate(0 -143)">
+   <use xlink:href="#wall" fill="url(#side)"/>
+   <use xlink:href="#tile" fill="url(#lid)" stroke="#a0c4ff" stroke-width="2"/>
+   <use xlink:href="#tile" transform="scale(.91)" stroke="#accbff" stroke-width="1.25" opacity=".62"/>
+   <path d="m-137 13 117 58q20 10 40 0l117-58" stroke="#9ebaff" stroke-width="1.3"/>
+   <g transform="matrix(1 .5 -1 .5 0 0)" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-31-22-54 0l23 22M31-22 54 0 31 22M8-32-8 32"/>
+   </g>
+  </g>
+ </g>
+ <g transform="translate(107 384)">
+  <use xlink:href="#base" transform="scale(.45)"/>
+  <use xlink:href="#base" transform="translate(0 -16) scale(.45)"/>
+  <use xlink:href="#wall" fill="url(#side)" transform="translate(0 -33) scale(.45)"/>
+  <use xlink:href="#tile" fill="url(#lid)" transform="translate(0 -33) scale(.45)"/>
+  <g transform="matrix(1 .5 -1 .5 0 -33)" stroke="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M-24 8h9l5-20L0 17l8-29 5 20h11"/>
+  </g>
+  <use xlink:href="#dots" transform="matrix(.5 .25 0 .5 -48 -16)"/>
+ </g>
+ <g transform="translate(544 385)">
+  <use xlink:href="#base" transform="scale(.5)"/>
+  <ellipse rx="41" ry="17" fill="#2652a9" opacity=".26" filter="url(#soft)"/>
+  <g transform="matrix(1 .5 -1 .5 0 0)">
+   <path d="M-23-21H22V19H-23Z" stroke="#557dfc" stroke-width="4"/>
+  </g>
+  <use xlink:href="#cube" transform="translate(-1 -23) scale(.75)"/>
+  <use xlink:href="#cube" transform="translate(25 -7) scale(.75)"/>
+  <use xlink:href="#cube" transform="translate(-26 -2) scale(.75)"/>
+  <use xlink:href="#cube" transform="translate(1 15) scale(.75)"/>
+ </g>
+</svg>

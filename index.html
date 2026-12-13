@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alejandro Iglesias Calvo | Backend .NET y arquitectura de software</title>
+  <meta name="description" content="Diseño de microservicios bancarios para ClearBank y liderazgo técnico de integraciones en plataformas B2B de alto volumen.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://alejandroiglesiascalvo.github.io/">
+  <link rel="alternate" hreflang="es" href="https://alejandroiglesiascalvo.github.io/">
+  <link rel="alternate" hreflang="en" href="https://alejandroiglesiascalvo.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://alejandroiglesiascalvo.github.io/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Alejandro Iglesias Calvo | Backend .NET y arquitectura de software">
+  <meta property="og:description" content="Diseño de microservicios bancarios para ClearBank y liderazgo técnico de integraciones en plataformas B2B de alto volumen.">
+  <meta property="og:url" content="https://alejandroiglesiascalvo.github.io/">
+  <meta property="og:image" content="https://alejandroiglesiascalvo.github.io/assets/site/preview-es.png">
+  <meta property="og:image:alt" content="Alejandro Iglesias Calvo | Backend .NET y arquitectura de software">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/site/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/site/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site/portfolio.css">
+  <script>
+    // Keep links from the previous language switcher working.
+    const url = new URL(location.href);
+    const requested = url.searchParams.get('lang');
+    if (['en', 'es'].includes(requested)) {
+      url.pathname = requested === 'en' ? '/en/' : '/';
+      url.searchParams.delete('lang');
+      location.replace(url);
+    }
+  </script>
+  <script src="/assets/site/portfolio.js" defer></script>
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Person","name":"Alejandro Iglesias Calvo","url":"https://alejandroiglesiascalvo.github.io/","jobTitle":"Software Engineer III","worksFor":{"@type":"Organization","name":"Wizeline"},"sameAs":["https://github.com/AlejandroIglesiasCalvo","https://www.linkedin.com/in/alejandro-iglesias-calvo/"],"knowsAbout":["C#",".NET","Azure","Software architecture","Distributed systems"]}
+  </script>
+</head>
+<body id="landing">
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5.2A2.5 2.5 0 0 0 13 3H5.5A2.5 2.5 0 0 0 3 5.5V13a2.5 2.5 0 0 0 2.2 2.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="gh" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.16c-3.24.71-3.92-1.37-3.92-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.03 1.78 2.72 1.26 3.39.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.3-5.3-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.11-3.08 0 0 .99-.32 3.2 1.19a11.12 11.12 0 0 1 5.81 0c2.22-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 8.5v10h3.2v-10Zm1.6-5.2a1.86 1.86 0 1 0 0 3.72 1.86 1.86 0 0 0 0-3.72Zm4.1 5.2v10h3.2v-5.1c0-1.35.35-2.5 1.88-2.5 1.5 0 1.63 1.32 1.63 2.61v4.99h3.16v-5.6c0-2.78-.6-4.69-3.75-4.69-1.52 0-2.56.84-2.98 1.65V9.5Z"/></symbol>
+    <symbol id="robot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M12 7V3H9m-8 9v4m22-4v4M9 12v2m6-2v2m-5 3h4"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 8h10M7 12h10M7 16h6"/></symbol>
+    <symbol id="cluster" viewBox="0 0 24 24"><path d="m2 12 10 5 10-5M2 17l10 5 10-5M2 7l10-5 10 5-10 5Z"/></symbol>
+    <symbol id="invoice" viewBox="0 0 24 24"><path d="M5 2.5h14V22l-3.5-2-3.5 2-3.5-2L5 22ZM9 8h6m-6 4h6m-6 4h3"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 4l-4 16"/></symbol>
+  </svg>
+  <a class="skip" href="#about">Saltar al contenido</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#landing" aria-label="Alejandro Iglesias Calvo"><img src="/assets/site/mark.svg" width="38" height="34" alt="">Alejandro IC</a>
+      <nav id="nav" aria-label="Navegación principal">
+        <a href="#experience">Experiencia</a>
+        <a href="#projects">Proyectos</a>
+        <a href="#education">Formación</a>
+        <a class="small-contact" href="#contact">Contacto</a>
+      </nav>
+      <div class="tools">
+        <div class="languages" role="group" aria-label="Idioma">
+          <a data-language="es" href="/" lang="es" hreflang="es" aria-label="Español" aria-current="page">ES</a>
+          <a data-language="en" href="/en/" lang="en" hreflang="en" aria-label="English">EN</a>
+        </div>
+        <a href="#contact" class="button contact">Contacto <svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <button class="menu" type="button" aria-controls="nav" aria-label="Menú" aria-expanded="false" hidden><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="wrap hero" id="about">
+      <div class="intro">
+        <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>Oviedo, Asturias</p>
+        <h1>Alejandro<br>Iglesias Calvo</h1>
+        <p class="title">Backend .NET y arquitectura de software</p>
+        <p class="bio">Diseño de microservicios bancarios para ClearBank y liderazgo técnico de integraciones en plataformas B2B de alto volumen.</p>
+        <div class="actions">
+          <a class="button main-action" href="#experience">Ver experiencia <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="social" aria-label="GitHub" href="https://github.com/AlejandroIglesiasCalvo"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg></a>
+          <a class="social" aria-label="LinkedIn" href="https://www.linkedin.com/in/alejandro-iglesias-calvo/"><svg class="icon" aria-hidden="true"><use href="#in"/></svg></a>
+        </div>
+      </div>
+      <img class="services" src="/assets/site/services.svg" alt="" width="660" height="540" fetchpriority="high">
+    </section>
+    <section class="experience block" id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Experiencia</h2>
+          <div class="switch" hidden role="group" aria-label="Enfoque de la experiencia">
+            <button type="button" data-choice="architecture" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cluster"/></svg>Arquitectura</button>
+            <button type="button" data-choice="backend" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>Backend</button>
+          </div>
+        </div>
+        <div class="history" id="timeline">
+          
+          <article>
+            <div class="dates">Sep 2025 – actualidad</div>
+            <div class="company"><h3>Wizeline</h3><span>Software Engineer III (SWE3)</span></div>
+            <div class="scope">
+              <p data-view="architecture">Responsabilidad técnica sobre la arquitectura y la evolución de un dominio de microservicios bancarios de ClearBank en Azure. Decisiones sobre integración síncrona y asíncrona, desarrollo en C# y coordinación de despliegues e incidentes entre equipos.</p>
+              <p data-view="backend">Diseño y desarrollo de microservicios para ClearBank con ASP.NET Core, API REST y mensajería asíncrona mediante Azure Service Bus. La modernización abarca migraciones entre versiones de .NET, la adopción progresiva de AKS y la integración de OpenTelemetry para la observabilidad distribuida.</p>
+            </div>
+          </article>
+          
+          <article>
+            <div class="dates">Jul 2024 – ago 2025</div>
+            <div class="company"><h3>Servantrip</h3><span>Full Stack Developer</span></div>
+            <div class="scope">
+              <p data-view="architecture">Liderazgo técnico de integraciones críticas con API de terceros en una plataforma B2B que procesaba más de 5 millones de transacciones diarias. Participación en las decisiones de arquitectura y coordinación de despliegues e incidentes entre equipos.</p>
+              <p data-view="backend">Desarrollo de microservicios en .NET 8 para una plataforma B2B que procesaba más de 5 millones de transacciones diarias. El backend combinaba mensajería por eventos con Azure Service Bus, separación de lecturas y escrituras mediante CQRS y telemetría distribuida.</p>
+            </div>
+          </article>
+          
+          <article>
+            <div class="dates">Nov 2023 – jul 2024</div>
+            <div class="company"><h3>CyC</h3><span>Full Stack Developer</span></div>
+            <div class="scope">
+              <p data-view="architecture">Colaboración con equipos multidisciplinares en la integración de aplicaciones del sistema sanitario de Navarra. Responsabilidad sobre el desarrollo de servicios en C# y la validación de sus interfaces mediante pruebas de integración.</p>
+              <p data-view="backend">Desarrollo y mantenimiento del backend en C# y gestión de bases de datos SQL para el sistema sanitario de Navarra. Pruebas de integración para validar los cambios en los servicios y el acceso a datos.</p>
+            </div>
+          </article>
+          
+          <article>
+            <div class="dates">Jun 2022 – oct 2023</div>
+            <div class="company"><h3>Clarcat</h3><span>Full Stack Developer</span></div>
+            <div class="scope">
+              <p data-view="architecture">Arquitectura y desarrollo de una plataforma .NET en Azure para la digitalización de parques industriales del sector metalúrgico. Coordinación entre departamentos para implantar la integración continua y automatizar las pruebas y los despliegues con Azure DevOps.</p>
+              <p data-view="backend">Diseño e implementación de microservicios en .NET para una plataforma del sector metalúrgico. La infraestructura se definía en Terraform y los servicios se desplegaban de forma automatizada en contenedores Docker sobre Azure Container Instances.</p>
+            </div>
+          </article>
+          
+        </div>
+        <div id="skills" class="skills">
+          <div><h3>Desarrollo backend</h3><p>C#, .NET, ASP.NET Core, SQL Server, PostgreSQL</p></div><div><h3>Sistemas distribuidos</h3><p>REST, Azure Service Bus, CQRS, OpenTelemetry</p></div><div><h3>Infraestructura</h3><p>Azure, Kubernetes, Terraform, Helm, Azure DevOps</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="wrap block" id="projects">
+      <div class="section-head">
+        <h2>Proyectos propios</h2>
+        <a class="text-link" href="https://github.com/AlejandroIglesiasCalvo?tab=repositories">Más proyectos en GitHub<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <div class="cases">
+        
+        <details>
+          <summary>
+            <svg class="icon project-icon" aria-hidden="true"><use href="#robot"/></svg>
+            <span class="project-name">Rocky</span>
+            <span class="project-summary">Control y telemetría de un robot doméstico</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="case-content">
+            <p>Una API en .NET y un agente en Python separan el control del robot de la recogida de telemetría. Ambos componentes se despliegan en contenedores.</p>
+            <p class="stack">.NET / Python / Docker</p>
+            
+          </div>
+        </details>
+        
+        <details>
+          <summary>
+            <svg class="icon project-icon" aria-hidden="true"><use href="#scan"/></svg>
+            <span class="project-name">OCR</span>
+            <span class="project-summary">De documentos PDF a Markdown</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="case-content">
+            <p>Conversión de documentos a texto estructurado. El procesamiento combina extracción de páginas y reconocimiento de contenido para conservar encabezados, listas y tablas en Markdown.</p>
+            <p class="stack">Python / OpenCV / PyMuPDF</p>
+            <a class="text-link" href="https://github.com/AlejandroIglesiasCalvo/OCR">Ver código<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </details>
+        
+        <details>
+          <summary>
+            <svg class="icon project-icon" aria-hidden="true"><use href="#cluster"/></svg>
+            <span class="project-name">Home lab</span>
+            <span class="project-summary">Infraestructura propia en alta disponibilidad</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="case-content">
+            <p>Operación de un clúster Kubernetes con K3s. Argo CD sincroniza el estado del clúster con la configuración en Git, con Helm y Kustomize para gestionar los despliegues.</p>
+            <p class="stack">K3s / Argo CD / Helm</p>
+            
+          </div>
+        </details>
+        
+        <details>
+          <summary>
+            <svg class="icon project-icon" aria-hidden="true"><use href="#invoice"/></svg>
+            <span class="project-name">SaaS</span>
+            <span class="project-summary">Gestión de facturas para varios clientes</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="case-content">
+            <p>Plataforma de facturación con un portal web y servicios de backend para extraer datos de documentos mediante OCR y gestionar las facturas de cada cliente.</p>
+            <p class="stack">OCR / API / Web</p>
+            
+          </div>
+        </details>
+        
+      </div>
+      <div class="other-work">
+        <h3>Otras colaboraciones</h3>
+        <a class="text-link" href="https://barplayadeporcia.es/">Bar Playa de Porcía<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="text-link" href="https://carlosmenendezmartinez.itch.io/mar-de-dudas">Mar de Dudas<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+    </section>
+    <section class="education block" id="education">
+      <div class="wrap">
+        <h2>Formación técnica</h2>
+        <div class="study">
+          <div><h3>Universidad de Oviedo</h3><p>Estudios de grado en Ingeniería Informática del Software</p><p>Español nativo e inglés B2 acreditado por Cambridge English First.</p></div>
+          <div><h3>Cursos e itinerarios de AWS y DataCamp</h3><p>Formación en desarrollo de software con IA, sistemas de agentes y Model Context Protocol (MCP).</p>
+            <a class="text-link" href="https://github.com/AlejandroIglesiasCalvo/Awesome-CV/tree/master/Certifications">Ver los 30 certificados<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap">
+      <div class="section-head"><h2>Hablemos de software</h2><a class="button" href="mailto:alejandroiglesiascalvo@hotmail.com?subject=Solicitud%20de%20CV"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Solicitar CV</a></div>
+      <div class="email"><a href="mailto:alejandroiglesiascalvo@hotmail.com">alejandroiglesiascalvo@hotmail.com</a>
+        <button hidden type="button" id="copy-email" aria-label="Copiar dirección de correo" title="Copiar dirección de correo" data-confirm="Correo copiado"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button><span role="status"></span>
+      </div>
+      <div class="footline"><span>© Alejandro Iglesias Calvo</span><a href="https://www.linkedin.com/in/alejandro-iglesias-calvo/">LinkedIn</a><a href="https://github.com/AlejandroIglesiasCalvo">GitHub</a><a href="#landing" aria-label="Volver arriba"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+    </div>
+  </footer>
+</body>
+</html>
