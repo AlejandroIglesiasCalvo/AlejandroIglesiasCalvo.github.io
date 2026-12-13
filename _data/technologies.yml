@@ -1,0 +1,9 @@
+- es: Desarrollo backend
+  en: Backend development
+  stack: C#, .NET, ASP.NET Core, SQL Server, PostgreSQL
+- es: Sistemas distribuidos
+  en: Distributed systems
+  stack: REST, Azure Service Bus, CQRS, OpenTelemetry
+- es: Infraestructura
+  en: Infrastructure
+  stack: Azure, Kubernetes, Terraform, Helm, Azure DevOps

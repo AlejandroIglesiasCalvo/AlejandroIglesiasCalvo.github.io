@@ -1,0 +1,79 @@
+- company: Wizeline
+  role: Software Engineer III (SWE3)
+  dates:
+    es: Sep 2025 – actualidad
+    en: Sep 2025 – present
+  architecture:
+    es: >-
+      Responsabilidad técnica sobre la arquitectura y la evolución de un dominio de microservicios bancarios de ClearBank en Azure.
+      Decisiones sobre integración síncrona y asíncrona, desarrollo en C# y coordinación de despliegues e incidentes entre equipos.
+    en: >-
+      Technical ownership of a ClearBank service domain on Azure, from microservice architecture through to production reliability.
+      Decisions on synchronous and asynchronous integration, hands-on C# development and coordination of releases and incident response across teams.
+  backend:
+    es: >-
+      Diseño y desarrollo de microservicios para ClearBank con ASP.NET Core, API REST y mensajería asíncrona mediante Azure Service Bus.
+      La modernización abarca migraciones entre versiones de .NET, la adopción progresiva de AKS y la integración de OpenTelemetry para la observabilidad distribuida.
+    en: >-
+      Design and development of ClearBank microservices using ASP.NET Core, REST APIs and asynchronous messaging via Azure Service Bus.
+      Modernisation includes .NET upgrades, a phased migration to AKS and the integration of OpenTelemetry for observability across services.
+
+- company: Servantrip
+  role: Full Stack Developer
+  dates:
+    es: Jul 2024 – ago 2025
+    en: Jul 2024 – Aug 2025
+  architecture:
+    es: >-
+      Liderazgo técnico de integraciones críticas con API de terceros en una plataforma B2B que procesaba más de 5 millones de transacciones diarias.
+      Participación en las decisiones de arquitectura y coordinación de despliegues e incidentes entre equipos.
+    en: >-
+      Technical leadership of critical third-party API integrations for a B2B platform that processed more than 5 million transactions per day.
+      Shared responsibility for architectural decisions and cross-team coordination of releases and incident response.
+  backend:
+    es: >-
+      Desarrollo de microservicios en .NET 8 para una plataforma B2B que procesaba más de 5 millones de transacciones diarias.
+      El backend combinaba mensajería por eventos con Azure Service Bus, separación de lecturas y escrituras mediante CQRS y telemetría distribuida.
+    en: >-
+      Development of .NET 8 microservices for a B2B platform that processed more than 5 million transactions per day.
+      The backend used Azure Service Bus for event delivery, CQRS to separate reads from writes and distributed telemetry to analyse production performance.
+
+- company: CyC
+  role: Full Stack Developer
+  dates:
+    es: Nov 2023 – jul 2024
+    en: Nov 2023 – Jul 2024
+  architecture:
+    es: >-
+      Colaboración con equipos multidisciplinares en la integración de aplicaciones del sistema sanitario de Navarra.
+      Responsabilidad sobre el desarrollo de servicios en C# y la validación de sus interfaces mediante pruebas de integración.
+    en: >-
+      Collaboration with multidisciplinary teams on application integration for Navarre’s public healthcare system.
+      The work combined hands-on development of C# services with integration testing to verify how application components worked together.
+  backend:
+    es: >-
+      Desarrollo y mantenimiento del backend en C# y gestión de bases de datos SQL para el sistema sanitario de Navarra.
+      Pruebas de integración para validar los cambios en los servicios y el acceso a datos.
+    en: >-
+      C# backend development and SQL database management for applications used by Navarre’s public healthcare system.
+      Integration tests covered changes to services and data access.
+
+- company: Clarcat
+  role: Full Stack Developer
+  dates:
+    es: Jun 2022 – oct 2023
+    en: Jun 2022 – Oct 2023
+  architecture:
+    es: >-
+      Arquitectura y desarrollo de una plataforma .NET en Azure para la digitalización de parques industriales del sector metalúrgico.
+      Coordinación entre departamentos para implantar la integración continua y automatizar las pruebas y los despliegues con Azure DevOps.
+    en: >-
+      Architecture and development of a cloud-native .NET platform on Azure for industrial parks in the metals sector.
+      Coordination across departments to introduce continuous integration and automate testing and deployment through Azure DevOps.
+  backend:
+    es: >-
+      Diseño e implementación de microservicios en .NET para una plataforma del sector metalúrgico.
+      La infraestructura se definía en Terraform y los servicios se desplegaban de forma automatizada en contenedores Docker sobre Azure Container Instances.
+    en: >-
+      Design and implementation of .NET microservices for an industrial platform in the metals sector.
+      The platform used Terraform for infrastructure provisioning and Azure DevOps to automate Docker deployments to Azure Container Instances.

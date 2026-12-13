@@ -1,0 +1,37 @@
+- name: 'Rocky'
+  icon: robot
+  stack: .NET / Python / Docker
+  summary:
+    es: Control y telemetría de un robot doméstico
+    en: Control and telemetry for a home robot
+  text:
+    es: Una API en .NET y un agente en Python separan el control del robot de la recogida de telemetría. Ambos componentes se despliegan en contenedores.
+    en: A .NET API and a Python agent separate robot control from telemetry collection. Both components run in containers.
+- name: 'OCR'
+  icon: scan
+  stack: Python / OpenCV / PyMuPDF
+  summary:
+    es: De documentos PDF a Markdown
+    en: From PDF documents to Markdown
+  text:
+    es: Conversión de documentos a texto estructurado. El procesamiento combina extracción de páginas y reconocimiento de contenido para conservar encabezados, listas y tablas en Markdown.
+    en: Document conversion into structured text. Page extraction and content recognition preserve headings, lists and tables in the Markdown output.
+  url: https://github.com/AlejandroIglesiasCalvo/OCR
+- name: 'Home lab'
+  icon: cluster
+  stack: K3s / Argo CD / Helm
+  summary:
+    es: Infraestructura propia en alta disponibilidad
+    en: Highly available personal infrastructure
+  text:
+    es: Operación de un clúster Kubernetes con K3s. Argo CD sincroniza el estado del clúster con la configuración en Git, con Helm y Kustomize para gestionar los despliegues.
+    en: A Kubernetes cluster running K3s. Argo CD reconciles cluster state with the configuration in Git, with deployments managed through Helm and Kustomize.
+- name: 'SaaS'
+  icon: invoice
+  stack: OCR / API / Web
+  summary:
+    es: Gestión de facturas para varios clientes
+    en: Multi-tenant invoice management
+  text:
+    es: Plataforma de facturación con un portal web y servicios de backend para extraer datos de documentos mediante OCR y gestionar las facturas de cada cliente.
+    en: An invoicing platform combining a web portal with backend services for OCR data extraction and invoice management for each customer.

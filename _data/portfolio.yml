@@ -1,0 +1,68 @@
+es:
+  title: Backend .NET y arquitectura de software
+  bio: Diseño de microservicios bancarios para ClearBank y liderazgo técnico de integraciones en plataformas B2B de alto volumen.
+  location: Oviedo, Asturias
+  skip: Saltar al contenido
+  nav: Navegación principal
+  menu: Menú
+  language: Idioma
+  experience: Experiencia
+  projects: Proyectos
+  education: Formación
+  contact: Contacto
+  see_work: Ver experiencia
+  focus: Enfoque de la experiencia
+  architecture: Arquitectura
+  backend: Backend
+  projects_title: Proyectos propios
+  explore: Más proyectos en GitHub
+  education_title: Formación técnica
+  study: Estudios de grado en Ingeniería Informática del Software
+  uni: Universidad de Oviedo
+  languages: Español nativo e inglés B2 acreditado por Cambridge English First.
+  training: 'Formación en desarrollo de software con IA, sistemas de agentes y Model Context Protocol (MCP).'
+  courses: Ver los 30 certificados
+  records: Cursos e itinerarios de AWS y DataCamp
+  talk: Hablemos de software
+  mail: Escribir un correo
+  copy: Copiar dirección de correo
+  copied: Correo copiado
+  cv: Solicitar CV
+  subject: Solicitud de CV
+  back: Volver arriba
+  code: Ver código
+  collaborations: Otras colaboraciones
+en:
+  title: .NET backend & software architecture
+  bio: Design of banking microservices for ClearBank and technical leadership of integrations for high-volume B2B platforms.
+  location: Oviedo, Spain
+  skip: Skip to content
+  nav: Main navigation
+  menu: Menu
+  language: Language
+  experience: Experience
+  projects: Projects
+  education: Education
+  contact: Contact
+  see_work: View experience
+  focus: Experience focus
+  architecture: Architecture
+  backend: Backend
+  projects_title: Personal projects
+  explore: More projects on GitHub
+  education_title: Education and training
+  study: Undergraduate studies in Software Engineering
+  uni: University of Oviedo
+  languages: Native Spanish and B2 English certified by Cambridge English First.
+  training: Software development with AI, agent systems and the Model Context Protocol (MCP).
+  courses: View all 30 training records
+  records: AWS and DataCamp courses and learning paths
+  talk: Let's talk software
+  mail: Send an email
+  copy: Copy email address
+  copied: Email copied
+  cv: Request CV
+  subject: CV request
+  back: Back to top
+  code: View code
+  collaborations: Other collaborations
