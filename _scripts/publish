@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Publish only the static portfolio, using an isolated index for the Pages branch.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+branch=codex/pages
+source_sha=$(git rev-parse HEAD)
+if [[ $(git branch --show-current) != master || -n $(git status --porcelain) ||
+      $(git ls-remote --exit-code origin refs/heads/master | cut -f1) != "$source_sha" ]]; then
+  echo 'Ejecuta el script desde master sin cambios pendientes y al día con origin/master.' >&2
+  exit 1
+fi
+
+tmp=$(mktemp -d)
+trap 'rm -rf -- "$tmp"' EXIT
+JEKYLL_ENV=production bundle exec jekyll build --disable-disk-cache --destination "$tmp/site"
+touch "$tmp/site/.nojekyll"
+files=(.nojekyll index.html en/index.html robots.txt sitemap.xml
+       assets/site/{manrope-OFL.txt,manrope.woff2,mark.svg,services.svg}
+       assets/site/{portfolio.css,portfolio.js,preview-en.png,preview-es.png})
+for file in "${files[@]}"; do
+  [[ -f "$tmp/site/$file" && ! -L "$tmp/site/$file" ]] || exit 1
+done
+export GIT_INDEX_FILE="$tmp/index"
+git --work-tree="$tmp/site" add -f -- "${files[@]}"
+tree=$(git write-tree)
+parents=()
+if [[ -n $(git ls-remote origin "refs/heads/$branch") ]]; then
+  git fetch --no-tags origin "refs/heads/$branch"
+  if [[ $(git rev-parse 'FETCH_HEAD^{tree}') = "$tree" ]]; then
+    echo "La web de $branch ya está al día."
+    exit 0
+  fi
+  parents=(-p FETCH_HEAD)
+fi
+build=$(git commit-tree "$tree" "${parents[@]}" -m "Build portfolio from $source_sha")
+git push origin "$build:refs/heads/$branch"
+echo "Pages $build"

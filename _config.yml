@@ -8,21 +8,14 @@ training: https://github.com/AlejandroIglesiasCalvo/Awesome-CV/tree/master/Certi
 # Only the portfolio, its own assets and the search index belong on Pages.
 exclude:
   - assets/resources
-  - assets/css
-  - assets/js
   - assets/img
   - assets/favicon
-  - assets/particles.json
   - Gemfile
   - Gemfile.lock
   - docs
   - README.md
   - LICENSE
-  - gulpfile.js
   - node_modules
-  - package.json
-  - package-lock.json
-  - yarn.lock
   - codecov.yml
   - instalacion_ejecucion.sh
   - vendor

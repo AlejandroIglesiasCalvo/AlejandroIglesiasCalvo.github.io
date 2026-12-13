@@ -1,8 +1,10 @@
-source "https://rubygems.org"
+source 'https://rubygems.org'
 
-gem "dotenv"
-gem "github-pages"
-gem "jekyll"
-gem "jekyll-github-metadata"
-
-gem "webrick", "~> 1.7"
+# Local preview and static build for GitHub Pages.
+gem 'jekyll', '~> 4.4'
+gem 'webrick', '~> 1.9'
+gem 'csv'
+gem 'base64'
+gem 'bigdecimal'
+gem 'logger'
+gem 'erb'
