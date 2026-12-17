@@ -1,7 +1,7 @@
 es:
-  title: Backend .NET y arquitectura de software
-  bio: Diseño de microservicios bancarios para ClearBank y liderazgo técnico de integraciones en plataformas B2B de alto volumen.
-  location: Oviedo, Asturias
+  title: Ingeniería de software, sistemas distribuidos e IA aplicada
+  bio: Diseño servicios bancarios para ClearBank y desarrollo productos con IA. En Servantrip lideré integraciones para una plataforma de viajes que procesaba más de cinco millones de transacciones al día.
+  location: Oviedo, España
   skip: Saltar al contenido
   nav: Navegación principal
   menu: Menú
@@ -10,31 +10,45 @@ es:
   projects: Proyectos
   education: Formación
   contact: Contacto
-  see_work: Ver experiencia
-  focus: Enfoque de la experiencia
-  architecture: Arquitectura
-  backend: Backend
-  projects_title: Proyectos propios
-  explore: Más proyectos en GitHub
-  education_title: Formación técnica
+  focus: Especialización
+  hero_title: Ingeniero de software sénior
+  diagram: Cómo se procesaba una factura
+  diagram_label: Explorar el procesamiento de facturas
+  previous: Paso anterior
+  next: Paso siguiente
+  steps:
+    - [portal, Portal, 'El portal separaba los documentos de cada empresa desde la carga.']
+    - [api, API, 'La API en FastAPI permitía consultar facturas y encolar reintentos de extracción.']
+    - [ocr, OCR, 'El motor de OCR leía las regiones de la factura definidas por proveedor.']
+    - [ai, IA, 'Si faltaba un campo, Codex proponía dónde leerlo y una segunda pasada lo validaba.']
+    - [db, Datos, 'Guardaba los datos extraídos en Supabase para consultarlos desde el portal.']
+  projects_title: Ingeniería en práctica
+  independent: Desde 2023 desarrollo y opero productos propios en paralelo a mi trabajo en empresas.
+  cases: Casos técnicos
+  outcome: Resultado
+  inspect: Explorar el sistema
+  sites: Webs en producción
+  more: Más proyectos en GitHub
+  education_title: Formación e idiomas
   study: Estudios de grado en Ingeniería Informática del Software
   uni: Universidad de Oviedo
-  languages: Español nativo e inglés B2 acreditado por Cambridge English First.
-  training: 'Formación en desarrollo de software con IA, sistemas de agentes y Model Context Protocol (MCP).'
+  languages: Español nativo, inglés B2 acreditado por Cambridge English First e italiano básico.
+  training: Formación en desarrollo con IA, sistemas de agentes y Model Context Protocol (MCP).
   courses: Ver los 30 certificados
   records: Cursos e itinerarios de AWS y DataCamp
-  talk: Hablemos de software
+  talk: Hablemos de tu próximo proyecto
   mail: Escribir un correo
   copy: Copiar dirección de correo
   copied: Correo copiado
-  cv: Solicitar CV
-  subject: Solicitud de CV
+  cv: Descargar CV
+  general: CV general en español
   back: Volver arriba
-  code: Ver código
-  collaborations: Otras colaboraciones
+  earlier: Experiencia anterior
+  early_text: Desarrollé bibliotecas de C++ para impresoras industriales en SOGETI, para HP, y automaticé informes con Power BI en Babel. Antes trabajé en administración de sistemas en ASAC y en servicios informáticos en la Universidad de Oviedo.
+  public: CV público
 en:
-  title: .NET backend & software architecture
-  bio: Design of banking microservices for ClearBank and technical leadership of integrations for high-volume B2B platforms.
+  title: Software engineering, distributed systems and applied AI
+  bio: I design banking services for ClearBank and build AI products. At Servantrip, I led integrations for a travel platform that processed over five million transactions a day.
   location: Oviedo, Spain
   skip: Skip to content
   nav: Main navigation
@@ -44,25 +58,39 @@ en:
   projects: Projects
   education: Education
   contact: Contact
-  see_work: View experience
-  focus: Experience focus
-  architecture: Architecture
-  backend: Backend
-  projects_title: Personal projects
-  explore: More projects on GitHub
-  education_title: Education and training
+  focus: Specialisation
+  hero_title: Senior Software Engineer
+  diagram: How an invoice was processed
+  diagram_label: Explore the invoice processing pipeline
+  previous: Previous step
+  next: Next step
+  steps:
+    - [portal, Portal, 'The portal kept each company’s documents separate from the moment they were uploaded.']
+    - [api, API, 'I built a FastAPI service to retrieve invoices and queue extraction retries.']
+    - [ocr, OCR, 'The OCR engine read regions of the invoice defined by a supplier-specific template.']
+    - [ai, AI, 'For missing fields, Codex suggested where to look. A second OCR pass checked its proposals.']
+    - [db, Data, 'I stored the extracted data in Supabase so users could review it in the portal.']
+  projects_title: Engineering in practice
+  independent: Since 2023, I’ve built and operated independent projects alongside my professional roles.
+  cases: Case studies
+  outcome: Outcome
+  inspect: Explore the system
+  sites: Live websites
+  more: More projects on GitHub
+  education_title: Education and languages
   study: Undergraduate studies in Software Engineering
   uni: University of Oviedo
-  languages: Native Spanish and B2 English certified by Cambridge English First.
-  training: Software development with AI, agent systems and the Model Context Protocol (MCP).
-  courses: View all 30 training records
+  languages: Native Spanish, B2 English certified by Cambridge English First and basic Italian.
+  training: Training in AI-assisted development, agent systems and the Model Context Protocol (MCP).
+  courses: View all 30 certificates
   records: AWS and DataCamp courses and learning paths
-  talk: Let's talk software
+  talk: Let’s talk about your next project
   mail: Send an email
   copy: Copy email address
   copied: Email copied
-  cv: Request CV
-  subject: CV request
+  cv: Download CV
+  general: General CV in English
   back: Back to top
-  code: View code
-  collaborations: Other collaborations
+  earlier: Earlier roles
+  early_text: I wrote C++ libraries for industrial printers at SOGETI for HP and automated Power BI reports at Babel. I also worked in systems administration at ASAC and IT services at the University of Oviedo.
+  public: Public CV

@@ -1,37 +1,108 @@
-- name: 'Rocky'
+- id: invoices
+  name: {es: Facturación con IA, en: AI invoicing}
+  icon: file
+  title: {es: Recuperar lo que se escapa al OCR, en: Recovering what OCR missed}
+  intro:
+    es: Desarrollé y operé una plataforma de facturación para empresas con suscripciones de pago. Cada proveedor usaba un diseño distinto y una misma plantilla no servía para todos.
+    en: I built and ran a subscription invoicing product for paying customers. Suppliers formatted their documents differently, so a single extraction template couldn’t cover every invoice.
+  steps:
+    - es: [Plantilla, 'El worker aplicaba OCR a regiones específicas de cada proveedor. Registraba el origen de cada campo extraído.']
+      en: [Template, 'The worker ran OCR on supplier-specific regions and recorded the source of each extracted field.']
+    - es: [Codex, 'En el flujo en Python, activaba OpenAI Codex para recuperar los campos pendientes sin sustituir los que ya tenían valor.']
+      en: [Codex, 'In the Python pipeline, I used OpenAI Codex to recover missing fields while leaving populated values untouched.']
+    - es: [Verificación, 'Una segunda lectura de las regiones propuestas comprobaba los candidatos. Medía qué campos faltaban antes y después del proceso.']
+      en: [Verification, 'A second OCR pass checked the proposed regions. I measured which fields were missing before and after the process.']
+  result:
+    es: Los clientes podían revisar sus documentos en un portal aislado por empresa. Integré Stripe con verificación de firmas y detección de eventos repetidos. El servicio está retirado.
+    en: Customers could review documents in a tenant-isolated portal. I integrated Stripe with signature verification and duplicate event detection. The service has since been retired.
+  stack: Next.js, FastAPI, .NET, Supabase, Stripe, OpenAI Codex
+- id: agents
+  name: {es: Agentes y modelos, en: Agents and models}
+  icon: chip
+  title: {es: Memoria y control de costes en agentes, en: Agent memory and token usage}
+  intro:
+    es: Conecté agentes con herramientas y ejecución distribuida. Para recuperar decisiones previas sin enviar historiales enteros al modelo, integré búsqueda semántica y medí el tamaño del contexto.
+    en: I connected agents to tools and distributed workers. To recall previous decisions without sending entire histories to the model, I integrated semantic retrieval and measured context size.
+  steps:
+    - es: [Memoria, 'Integré Hermes con OpenViking para recuperar contexto por perfil mediante generación aumentada por recuperación (RAG). También trabajé con modelos locales cuantizados.']
+      en: [Memory, 'I integrated Hermes with OpenViking for profile-scoped retrieval-augmented generation (RAG). I also worked with quantised local models.']
+    - es: [Inferencia, 'Amplié OmniRoute, una pasarela compatible con OpenAI, con compresión de respuestas de herramientas. Solo acepto la transformación cuando recupero el contenido original y reduzco el tamaño.']
+      en: [Inference, 'I extended OmniRoute, an OpenAI-compatible gateway, to compress tool responses. I accept a transformation only when it reduces size and restores the original content.']
+    - es: [Medición, 'Instrumenté el consumo de tokens, los fallos y la latencia p95. En las pruebas de carga comparé respuestas correctas, errores y rendimiento con varios niveles de concurrencia.']
+      en: [Metrics, 'I instrumented token usage, failures and p95 latency. Load tests compared successful responses, errors and throughput at several concurrency levels.']
+  result:
+    es: En una prueba de dos turnos, la compresión reversible redujo el contexto estimado de 13.612 a 10.702 tokens. El ahorro del 21,38 % corresponde a esa prueba.
+    en: In a two-turn test, reversible compression cut the estimated context from 13,612 to 10,702 tokens. The 21.38% saving applies to that test.
+  stack: LLM, OpenViking, Codex, Hermes, OmniRoute, OpenTelemetry
+- id: platform
+  name: {es: Kubernetes y GitOps, en: Kubernetes and GitOps}
+  icon: layers
+  title: {es: Del cambio en Git al servicio operativo, en: From a Git change to a working service}
+  intro:
+    es: Mantengo un clúster K3s de alta disponibilidad en infraestructura propia. Para gestionar servicios que evolucionan a ritmos distintos, separé la definición de cada aplicación de su despliegue y verificación.
+    en: I run a highly available K3s cluster on my own infrastructure. To manage applications with different release cycles, I separated service definitions from deployment and verification.
+  steps:
+    - es: [Definición, 'Versiono manifiestos de Kubernetes en Git y uso Helm y Kustomize para mantener configuraciones reproducibles.']
+      en: [Definition, 'I version Kubernetes manifests in Git and use Helm and Kustomize to keep configurations reproducible.']
+    - es: [Despliegue, 'Argo CD reconcilia cada aplicación con su configuración en Git. Compruebo la versión de la imagen y el estado de las réplicas tras cada cambio.']
+      en: [Deployment, 'Argo CD reconciles each application with its Git configuration. I check the image version and replica status after changes.']
+    - es: [Operación, 'Combino pruebas funcionales con trazas y métricas de OpenTelemetry en OpenObserve para detectar fallos incluso cuando el contenedor sigue activo.']
+      en: [Operations, 'I combine functional checks with OpenTelemetry traces and metrics in OpenObserve to detect faults even when containers are still running.']
+  result:
+    es: Puedo seguir una revisión de Git hasta la versión desplegada y comprobar si la aplicación presta el servicio esperado.
+    en: I can trace a Git revision to the deployed version and check whether the application delivers the expected service.
+  stack: K3s, Argo CD, Helm, Kustomize, OpenTelemetry, OpenObserve
+- id: rocky
+  name: {es: Robótica, en: Robotics}
   icon: robot
-  stack: .NET / Python / Docker
-  summary:
-    es: Control y telemetría de un robot doméstico
-    en: Control and telemetry for a home robot
-  text:
-    es: Una API en .NET y un agente en Python separan el control del robot de la recogida de telemetría. Ambos componentes se despliegan en contenedores.
-    en: A .NET API and a Python agent separate robot control from telemetry collection. Both components run in containers.
-- name: 'OCR'
-  icon: scan
-  stack: Python / OpenCV / PyMuPDF
-  summary:
-    es: De documentos PDF a Markdown
-    en: From PDF documents to Markdown
-  text:
-    es: Conversión de documentos a texto estructurado. El procesamiento combina extracción de páginas y reconocimiento de contenido para conservar encabezados, listas y tablas en Markdown.
-    en: Document conversion into structured text. Page extraction and content recognition preserve headings, lists and tables in the Markdown output.
-  url: https://github.com/AlejandroIglesiasCalvo/OCR
-- name: 'Home lab'
-  icon: cluster
-  stack: K3s / Argo CD / Helm
-  summary:
-    es: Infraestructura propia en alta disponibilidad
-    en: Highly available personal infrastructure
-  text:
-    es: Operación de un clúster Kubernetes con K3s. Argo CD sincroniza el estado del clúster con la configuración en Git, con Helm y Kustomize para gestionar los despliegues.
-    en: A Kubernetes cluster running K3s. Argo CD reconciles cluster state with the configuration in Git, with deployments managed through Helm and Kustomize.
-- name: 'SaaS'
-  icon: invoice
-  stack: OCR / API / Web
-  summary:
-    es: Gestión de facturas para varios clientes
-    en: Multi-tenant invoice management
-  text:
-    es: Plataforma de facturación con un portal web y servicios de backend para extraer datos de documentos mediante OCR y gestionar las facturas de cada cliente.
-    en: An invoicing platform combining a web portal with backend services for OCR data extraction and invoice management for each customer.
+  title: {es: Rocky y el control remoto seguro, en: Remote control for Rocky}
+  intro:
+    es: Separé la interfaz web de las decisiones que el robot debe tomar en el propio dispositivo. Una interrupción de la red no puede dejar un comando de movimiento activo.
+    en: I separated the web controls from decisions the robot must make on the device. A dropped connection must never leave a motion command active.
+  steps:
+    - es: [Control, 'La API de .NET coordina el control desde el navegador y transmite vídeo, telemetría y datos LiDAR.']
+      en: [Control, 'A .NET API coordinates browser control and streams video, telemetry and LiDAR data.']
+    - es: [Dispositivo, 'El agente en Python comprueba la vigencia de las órdenes, el estado de batería del ESP32 y los límites de velocidad antes de aceptar un movimiento.']
+      en: [Device, 'The Python agent checks command freshness, ESP32 battery telemetry and speed limits before accepting motion.']
+    - es: [Mapa, 'Para construir un mapa de ocupación, el agente alinea barridos LiDAR sucesivos y estima la posición del robot.']
+      en: [Mapping, 'The agent aligns successive LiDAR scans and estimates the robot’s pose to build an occupancy map.']
+  result:
+    es: El dispositivo puede bloquear el movimiento por pérdida de señal o batería crítica y respeta la parada de emergencia independientemente del navegador.
+    en: The device can block movement when the control signal is lost or the battery is critical. It enforces emergency stops independently of the browser.
+  stack: .NET, Python, LiDAR, SLAM, ESP32
+- id: worker
+  name: {es: Automatización, en: Automation}
+  icon: clock
+  title: {es: Diez módulos en un servicio .NET, en: Ten modules in a .NET service}
+  intro:
+    es: Construí ObsidianDaemon para sincronizar, convertir y procesar información de distintas fuentes. Cada integración necesita su propia planificación y una forma de detectar cuándo deja de funcionar.
+    en: I built ObsidianDaemon to synchronise, convert and process information from several sources. Each integration needs its own schedule and a way to detect when it stops working.
+  steps:
+    - es: [Planificador, 'Registré diez módulos en un servicio .NET 8. El planificador coordina las tareas periódicas y la finalización del trabajo en curso al apagar el proceso.']
+      en: [Scheduler, 'I registered ten modules in a .NET 8 service. A scheduler coordinates recurring tasks and the completion of in-flight work during shutdown.']
+    - es: [Procesado, 'Integré conversión a Markdown, generación de texto con Ollama y transcripción de audio con Whisper.net. Cada módulo declara sus tareas.']
+      en: [Processing, 'I integrated Markdown conversion, text generation with Ollama and audio transcription with Whisper.net. Each module declares its own jobs.']
+    - es: [Estado, 'Separé la salud del proceso de su disponibilidad para trabajar e incorporé métricas y exportación de trazas por OTLP.']
+      en: [Health, 'I separated process health from readiness to work, added metrics and exported traces through OTLP.']
+  result:
+    es: Puedo comprobar qué tareas se ejecutan y seguir una incidencia desde el módulo de origen hasta el proceso de sincronización.
+    en: I can check which tasks run and trace an issue from the originating module through the synchronisation process.
+  stack: .NET 8, ASP.NET Core, OpenTelemetry, Ollama, Whisper.net
+- id: documents
+  name: {es: Documentos, en: Documents}
+  icon: book
+  title: {es: Del acta original al dato publicado, en: From original minutes to published data}
+  intro:
+    es: En Mi Comunidad trabajé con actas en PDF. Para convertirlas en información útil en la web, necesitaba poder volver al documento original de cada dato.
+    en: For Mi Comunidad, I worked with meeting minutes stored as PDFs. To present that information on the web, I needed a path back to the original document for each fact.
+  steps:
+    - es: [Lectura, 'Utilicé Microsoft Foundry para obtener transcripciones de las actas y conservar la estructura del contenido.']
+      en: [Extraction, 'I used Microsoft Foundry to transcribe the minutes while preserving the structure of the original documents.']
+    - es: [Referencia, 'Vinculé cada transcripción y sus fragmentos con una única referencia al PDF original.']
+      en: [Reference, 'I linked each transcription and its excerpts to a single reference to the original PDF.']
+    - es: [Publicación, 'Antes de mostrar un valor, la aplicación comprueba que la fuente esté autorizada y exista un enlace válido al documento de origen.']
+      en: [Publication, 'Before displaying a value, the application checks that its source is authorised and that a valid link to the original document exists.']
+  result:
+    es: Los lectores pueden contrastar los datos publicados con su fuente. Los valores sin una referencia autorizada se excluyen.
+    en: Readers can check the data against its source. Values without an authorised reference are excluded.
+  stack: Microsoft Foundry, Azure Layout, TypeScript

@@ -1,25 +1,30 @@
-# Alejandro Iglesias Calvo
+# Portfolio de Alejandro Iglesias Calvo
 
-[Portfolio en español](https://alejandroiglesiascalvo.github.io/) · [Portfolio in English](https://alejandroiglesiascalvo.github.io/en/)
-
-Arquitectura de sistemas distribuidos, liderazgo técnico y desarrollo backend con C# y .NET en Azure.
+Sitio estático bilingüe en Jekyll. La portada en español se sirve en [/](https://alejandroiglesiascalvo.github.io/) y la inglesa en [/en/](https://alejandroiglesiascalvo.github.io/en/).
 
 ## Contenido
 
-Las fuentes Jekyll se mantienen en `master`. GitHub Pages sirve la raíz de `codex/pages` con los archivos estáticos y `.nojekyll`. Las dos páginas utilizan la misma plantilla en `_layouts/default.html` y los recursos de `assets/site/`.
+- `_data/portfolio.yml` contiene la presentación, las traducciones, los pasos del diagrama interactivo de facturación y la formación.
+- `_data/focus.yml` define los seis enfoques. Los enlaces admiten `?focus=backend`, `lead`, `fullstack`, `platform`, `cloud` y `ai`. El valor histórico `architecture` abre `lead`. Un segundo toque en el mismo selector recupera la vista general. El cambio de idioma mantiene el enfoque y la sección.
+- `_data/work.yml` recoge la trayectoria y las contribuciones que se destacan en cada enfoque. `_data/selected.yml` describe los casos de ingeniería y sus diagramas interactivos. `_data/products.yml` enlaza las webs en producción.
+- La portada se define en `_layouts/default.html` y `_includes/architecture.svg`. Las imágenes sociales de 1200 × 630 píxeles y la tipografía local Manrope, con licencia OFL, se distribuyen en `assets/site/`.
 
-- `_data/portfolio.yml` contiene la presentación, los textos de navegación y la formación.
-- `_data/work.yml` recoge las experiencias con dos enfoques. Para enlazar directamente al de desarrollo, añade `?focus=backend#experience` a la URL del idioma.
-- `_data/selected.yml` y `_data/technologies.yml` contienen los proyectos y las tecnologías.
+Los únicos documentos descargables son los CV públicos generales de `assets/cv/{es,en}/Alejandro-Iglesias-Calvo-CV.pdf`. Antes de modificar esos dos ficheros, verifica el contenido, el idioma y sus enlaces. Los CV adaptados, los datos de las candidaturas y las fuentes de trabajo privadas quedan fuera del repositorio.
 
-La web enlaza al [catálogo de formación](https://github.com/AlejandroIglesiasCalvo/Awesome-CV/tree/master/Certifications). El CV se solicita por correo.
+## Comprobaciones
 
-Tipografía Manrope distribuida con la [licencia OFL](assets/site/manrope-OFL.txt).
+Con Ruby, Bundler y `pdftotext` disponibles, instala las dependencias del fichero de bloqueo y comprueba el contenido público.
+
+```bash
+bundle install
+bundle exec jekyll build --disable-disk-cache
+ruby _scripts/check.rb _site
+```
+
+Para revisar el sitio en el navegador, ejecuta `bash instalacion_ejecucion.sh` y abre `http://127.0.0.1:4000/`. Comprueba en ambos idiomas los seis enlaces de enfoque, el cambio de idioma, los cinco nodos de la portada, los pasos de cada proyecto y las descargas. Prueba móvil y escritorio, teclado y movimiento reducido.
 
 ## Publicación
 
-Con Ruby y Bundler instalados, ejecuta `./instalacion_ejecucion.sh` para revisar los dos idiomas en `http://127.0.0.1:4000/`. Para generar únicamente los archivos locales, usa `bundle exec jekyll build`.
+Tras revisar los cambios y subir las fuentes a `origin/master`, ejecuta `./_scripts/publish` desde `master` con el árbol limpio. El script compila en un directorio temporal, comprueba los enlaces locales, las variantes y el contenido básico de los dos PDF. Publica únicamente los archivos de la lista permitida, preserva el historial de `codex/pages` y omite publicaciones idénticas.
 
-Tras revisar los cambios y subir las fuentes a `origin/master`, ejecuta `./_scripts/publish` desde `master`. El script compila la web en un directorio temporal y publica únicamente las páginas, los recursos de diseño y los archivos de indexación. Conserva el historial de `codex/pages` y omite la publicación si el contenido es idéntico.
-
-Comprueba las dos páginas públicas y el selector de experiencia una vez que GitHub Pages haya terminado el despliegue.
+Comprueba la página publicada en ambos idiomas y compara las huellas SHA-256 de las dos descargas con las de los documentos locales.

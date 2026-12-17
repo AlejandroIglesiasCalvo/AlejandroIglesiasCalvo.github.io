@@ -1,0 +1,8 @@
+- name: Bar Playa de Porcía
+  url: https://barplayadeporcia.es/
+  es: Rehice la web en Astro y TypeScript. Automaticé la verificación de rutas, enlaces canónicos y el mapa del sitio antes de publicar.
+  en: I rebuilt the site in Astro and TypeScript and automated pre-release checks for routes, canonical links and the sitemap.
+- name: Qdamos
+  url: https://qdamos.net/
+  es: Desarrollé una web en React para consultar la carta, los vinos y los eventos del local desde el móvil mediante códigos QR.
+  en: I built a React site with QR access to the menu, wine list and upcoming events on mobile.

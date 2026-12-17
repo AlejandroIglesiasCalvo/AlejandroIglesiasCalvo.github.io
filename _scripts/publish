@@ -14,9 +14,11 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 JEKYLL_ENV=production bundle exec jekyll build --disable-disk-cache --destination "$tmp/site"
 touch "$tmp/site/.nojekyll"
+ruby _scripts/check.rb "$tmp/site"
 files=(.nojekyll index.html en/index.html robots.txt sitemap.xml
-       assets/site/{manrope-OFL.txt,manrope.woff2,mark.svg,services.svg}
-       assets/site/{portfolio.css,portfolio.js,preview-en.png,preview-es.png})
+       assets/site/{manrope-OFL.txt,manrope.woff2,mark.svg}
+       assets/site/{portfolio.css,portfolio.js,preview-en.png,preview-es.png}
+       assets/cv/{es,en}/Alejandro-Iglesias-Calvo-CV.pdf)
 for file in "${files[@]}"; do
   [[ -f "$tmp/site/$file" && ! -L "$tmp/site/$file" ]] || exit 1
 done

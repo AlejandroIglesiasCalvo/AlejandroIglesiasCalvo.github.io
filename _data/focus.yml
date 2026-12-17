@@ -1,0 +1,60 @@
+- id: backend
+  es: Backend
+  en: Backend
+  title:
+    es: Ingeniero sénior de backend
+    en: Senior Backend Engineer
+  bio:
+    es: Diseño servicios de pagos en C# y .NET para ClearBank. En Servantrip lideré la integración de proveedores de viajes en una plataforma con más de cinco millones de transacciones diarias.
+    en: I design C# and .NET payment services for ClearBank. At Servantrip, I led supplier integrations for a travel platform processing over five million transactions a day.
+  order: [invoices, worker, agents, platform, rocky, documents]
+- id: lead
+  es: Liderazgo técnico
+  en: Technical leadership
+  title:
+    es: Liderazgo técnico y arquitectura
+    en: Tech Lead & Software Architect
+  bio:
+    es: Combino diseño de sistemas y desarrollo en banca y viajes. He dirigido grupos de hasta cuatro personas y coordinado dos equipos de ingeniería a la vez.
+    en: I combine systems design with hands-on engineering in banking and travel. I’ve led groups of up to four people and coordinated two engineering teams simultaneously.
+  order: [invoices, agents, worker, platform, rocky, documents]
+- id: fullstack
+  es: Full stack
+  en: Full stack
+  title:
+    es: Ingeniero full stack y de producto
+    en: Senior Full Stack Engineer
+  bio:
+    es: Desarrollo productos desde la interfaz hasta los servicios que los mantienen en producción. En mi plataforma de facturación integré un portal Next.js, una API, procesamiento documental y suscripciones con Stripe.
+    en: I build products from the user interface down to the services behind it. My invoicing platform combined a Next.js portal, a web API, document processing and Stripe subscriptions.
+  order: [invoices, documents, rocky, worker, agents, platform]
+- id: platform
+  es: Plataforma y SRE
+  en: Platform & SRE
+  title:
+    es: Ingeniero de plataforma y fiabilidad
+    en: Platform & Site Reliability Engineer
+  bio:
+    es: Opero servicios bancarios en Azure y participo en guardias rotativas 24×7. En mi infraestructura propia gestiono Kubernetes con GitOps y sigo el estado de cada servicio con OpenTelemetry.
+    en: I operate banking services on Azure and take part in a 24/7 on-call rotation. On my own infrastructure, I run Kubernetes with GitOps and track service health with OpenTelemetry.
+  order: [platform, worker, agents, invoices, rocky, documents]
+- id: cloud
+  es: Cloud
+  en: Cloud
+  title:
+    es: Arquitectura e infraestructura cloud
+    en: Cloud Infrastructure Engineer
+  bio:
+    es: Diseño y despliego servicios en Azure para banca e industria. Trabajo con Terraform, contenedores y Kubernetes para que los equipos puedan reproducir un despliegue y revertirlo si falla.
+    en: I design and deploy services on Azure for banking and industry. I use Terraform, containers and Kubernetes to make deployments repeatable and give teams a way to roll back a failed release.
+  order: [platform, invoices, worker, agents, rocky, documents]
+- id: ai
+  es: IA aplicada
+  en: Applied AI
+  title:
+    es: Ingeniero de IA aplicada
+    en: Applied AI Engineer
+  bio:
+    es: Integro modelos de lenguaje en productos y automatizaciones. He usado Codex para recuperar datos de facturas que el OCR omitía y he conectado agentes con memoria, herramientas y ejecución distribuida.
+    en: I integrate language models into products and workflows. I used Codex to recover invoice data missed by OCR and connected AI agents to memory, tools and distributed workers.
+  order: [agents, invoices, documents, worker, platform, rocky]

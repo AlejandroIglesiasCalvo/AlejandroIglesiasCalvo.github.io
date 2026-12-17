@@ -14,6 +14,9 @@
   <link rel="alternate" hreflang="es" href="{{ site.url }}/">
   <link rel="alternate" hreflang="en" href="{{ site.url }}/en/">
   <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+  <meta property="og:locale" content="{% if lang == 'en' %}en_GB{% else %}es_ES{% endif %}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="{{ site.title }} | {{ t.title | escape }}">
   <meta property="og:description" content="{{ t.bio | escape }}">
@@ -36,7 +39,7 @@
   </script>
   <script src="/assets/site/portfolio.js" defer></script>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Person","name":"{{ site.title }}","url":"{{ site.url }}{{ home }}","jobTitle":"Software Engineer III","worksFor":{"@type":"Organization","name":"Wizeline"},"sameAs":["{{ site.github_profile }}","{{ site.linkedin_profile }}"],"knowsAbout":["C#",".NET","Azure","Software architecture","Distributed systems"]}
+    {"@context":"https://schema.org","@type":"Person","name":"{{ site.title }}","url":"{{ site.url }}{{ home }}","jobTitle":"Software Engineer III","worksFor":{"@type":"Organization","name":"Wizeline"},"sameAs":["{{ site.github_profile }}","{{ site.linkedin_profile }}"],"knowsAbout":["C#",".NET","Azure","Software architecture","Distributed systems","Open Banking","Kubernetes","Applied AI","OpenTelemetry"]}
   </script>
 </head>
 <body id="landing">
@@ -49,11 +52,14 @@
     <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="gh" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.79-.25.79-.56v-2.16c-3.24.71-3.92-1.37-3.92-1.37-.52-1.35-1.29-1.7-1.29-1.7-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.03 1.78 2.72 1.26 3.39.96.1-.75.4-1.26.74-1.55-2.58-.3-5.3-1.3-5.3-5.75 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.48.11-3.08 0 0 .99-.32 3.2 1.19a11.12 11.12 0 0 1 5.81 0c2.22-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.45-5.31 5.74.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
     <symbol id="in" viewBox="0 0 24 24"><path fill-rule="evenodd" fill="currentColor" stroke="none" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm1.5 8.5v10h3.2v-10Zm1.6-5.2a1.86 1.86 0 1 0 0 3.72 1.86 1.86 0 0 0 0-3.72Zm4.1 5.2v10h3.2v-5.1c0-1.35.35-2.5 1.88-2.5 1.5 0 1.63 1.32 1.63 2.61v4.99h3.16v-5.6c0-2.78-.6-4.69-3.75-4.69-1.52 0-2.56.84-2.98 1.65V9.5Z"/></symbol>
-    <symbol id="robot" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="14" rx="4"/><path d="M12 7V3H9m-8 9v4m22-4v4M9 12v2m6-2v2m-5 3h4"/></symbol>
-    <symbol id="scan" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 8h10M7 12h10M7 16h6"/></symbol>
-    <symbol id="cluster" viewBox="0 0 24 24"><path d="m2 12 10 5 10-5M2 17l10 5 10-5M2 7l10-5 10 5-10 5Z"/></symbol>
-    <symbol id="invoice" viewBox="0 0 24 24"><path d="M5 2.5h14V22l-3.5-2-3.5 2-3.5-2L5 22ZM9 8h6m-6 4h6m-6 4h3"/></symbol>
-    <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 4l-4 16"/></symbol>
+    <symbol id="robot" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="4"/><path d="M12 2V6M8 11V13M16 11V13M10 16H14"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="M2 7 12 2 22 7 12 12ZM2 12 12 17 22 12M2 17 12 22 22 17"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6V12L16 14"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M5 2H14L19 7V22H5ZM14 2V7H19M9 12H15M9 16H13"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M4 3H20V21H4ZM8 3V21M11 8H16M11 12H15"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 2V15M7 10L12 15 17 10M4 16V20H20V16"/></symbol>
+    <symbol id="right" viewBox="0 0 24 24"><path d="M4 12H20M13 5 20 12 13 19"/></symbol>
   </svg>
   <a class="skip" href="#about">{{ t.skip }}</a>
   <header>
@@ -80,89 +86,133 @@
       <div class="intro">
         <p class="location"><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>{{ t.location }}</p>
         <h1>Alejandro<br>Iglesias Calvo</h1>
-        <p class="title">{{ t.title | escape }}</p>
-        <p class="bio">{{ t.bio }}</p>
+        <p class="title" id="role" aria-live="polite">{{ t.hero_title }}</p>
+        <p class="bio" id="summary">{{ t.bio }}</p>
         <div class="actions">
-          <a class="button main-action" href="#experience">{{ t.see_work }} <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="social" aria-label="GitHub" href="{{ site.github_profile }}"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg></a>
-          <a class="social" aria-label="LinkedIn" href="{{ site.linkedin_profile }}"><svg class="icon" aria-hidden="true"><use href="#in"/></svg></a>
+          <a class="button" href="/assets/cv/{{ lang }}/Alejandro-Iglesias-Calvo-CV.pdf" download title="{{ t.general }}">{{ t.cv }}<svg class="icon" aria-hidden="true"><use href="#download"/></svg></a>
+          <a href="{{ site.linkedin_profile }}" aria-label="LinkedIn" title="LinkedIn" class="social"><svg class="icon" aria-hidden="true"><use href="#in"/></svg></a>
+          <a href="{{ site.github_profile }}" aria-label="GitHub" title="GitHub" class="social"><svg class="icon" aria-hidden="true"><use href="#gh"/></svg></a>
         </div>
       </div>
-      <img class="services" src="/assets/site/services.svg" alt="" width="660" height="540" fetchpriority="high">
-    </section>
-    <section class="experience block" id="experience">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>{{ t.experience }}</h2>
-          <div class="switch" hidden role="group" aria-label="{{ t.focus }}">
-            <button type="button" data-choice="architecture" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cluster"/></svg>{{ t.architecture }}</button>
-            <button type="button" data-choice="backend" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#code"/></svg>{{ t.backend }}</button>
-          </div>
-        </div>
-        <div class="history" id="timeline">
-          {% for job in site.data.work %}
-          <article>
-            <div class="dates">{{ job.dates[lang] }}</div>
-            <div class="company"><h3>{{ job.company }}</h3><span>{{ job.role }}</span></div>
-            <div class="scope">
-              <p data-view="architecture">{{ job.architecture[lang] }}</p>
-              <p data-view="backend">{{ job.backend[lang] }}</p>
-            </div>
-          </article>
+      <figure class="invoices" aria-label="{{ t.diagram_label }}">
+        <div class="scene">
+          {% include architecture.svg %}
+          {% for item in t.steps %}
+          <button type="button" class="node {{ item[0] }}" data-node="{{ item[0] }}" data-text="{{ item[2] | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="node-detail" disabled>
+            <span>{{ item[1] }}</span>
+          </button>
           {% endfor %}
         </div>
-        <div id="skills" class="skills">
-          {% for tech in site.data.technologies %}<div><h3>{{ tech[lang] }}</h3><p>{{ tech.stack }}</p></div>{% endfor %}
+        <figcaption class="explanation">
+          <div class="figure-title"><strong>{{ t.diagram }}</strong>
+            <div class="controls" hidden>
+              <button type="button" aria-label="{{ t.previous }}" id="previous"><svg class="icon flip" aria-hidden="true"><use href="#right"/></svg></button>
+              <span id="counter">1 / {{ t.steps.size }}</span>
+              <button type="button" aria-label="{{ t.next }}" id="next"><svg class="icon" aria-hidden="true"><use href="#right"/></svg></button>
+            </div>
+          </div>
+          <p role="status" id="node-detail">{{ t.steps[0][2] }}</p>
+        </figcaption>
+      </figure>
+    </section>
+    <div class="focus-bar" hidden>
+      <div class="wrap focuses" role="group" aria-label="{{ t.focus }}">
+        {% for f in site.data.focus %}
+        <button type="button" data-choice="{{ f.id }}" data-title="{{ f.title[lang] | escape }}" data-bio="{{ f.bio[lang] | escape }}" data-cases="{{ f.order | join: ' ' }}" aria-pressed="false">{{ f[lang] }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    <section class="wrap section" id="experience">
+      <h2>{{ t.experience }}</h2>
+      <div class="history">
+        {% for job in site.data.work %}
+        <article class="job">
+          <div class="time"><span>{{ job.dates[lang] }}</span></div>
+          <div class="company">
+            <h3>{{ job.company }}{% if job.client %} <span>/ {{ job.client }}</span>{% endif %}</h3>
+            <p>{{ job.role }}</p>
+          </div>
+          <div class="scope">
+            <p>{{ job.intro[lang] }}</p>
+            {% for f in site.data.focus %}
+              {% if job[f.id] %}<p data-view="{{ f.id }}"{% unless forloop.first %} hidden{% endunless %}>{{ job[f.id][lang] }}</p>{% endif %}
+            {% endfor %}
+            <p class="stack">{{ job.stack }}</p>
+          </div>
+        </article>
+        {% endfor %}
+        <details class="earlier">
+          <summary>{{ t.earlier }}</summary><p>{{ t.early_text }}</p>
+        </details>
+      </div>
+    </section>
+    <section class="projects section" id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>{{ t.projects_title }}</h2>
+          <a class="text-link" href="{{ site.github_profile }}">{{ t.more }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        </div>
+        <p class="independent">{{ t.independent }}</p>
+        <div class="explorer">
+          <div id="case-choices" role="group" aria-label="{{ t.cases }}" hidden>
+            {% for project in site.data.selected %}
+            <button type="button" data-case="{{ project.id }}" aria-pressed="false" aria-controls="case-{{ project.id }}">
+              <svg class="icon" aria-hidden="true"><use href="#{{ project.icon }}"/></svg>{{ project.name[lang] }}
+              <svg class="icon" aria-hidden="true"><use href="#right"/></svg>
+            </button>
+            {% endfor %}
+          </div>
+          <div id="cases" aria-live="polite">
+            {% for project in site.data.selected %}
+            <article id="case-{{ project.id }}" class="study">
+              <h3>{{ project.title[lang] }}</h3>
+              <p>{{ project.intro[lang] }}</p>
+              <div class="pipeline" role="group" aria-label="{{ t.inspect }}" hidden>
+                {% for stage in project.steps %}
+                {% unless forloop.first %}<svg class="icon" aria-hidden="true"><use href="#right"/></svg>{% endunless %}
+                <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="{{ project.id }}-{{ forloop.index }}">{{ stage[lang][0] }}</button>
+                {% endfor %}
+              </div>
+              {% for stage in project.steps %}
+              <p class="decision" id="{{ project.id }}-{{ forloop.index }}"><strong>{{ stage[lang][0] }}. </strong>{{ stage[lang][1] }}</p>
+              {% endfor %}
+              <h4>{{ t.outcome }}</h4>
+              <p>{{ project.result[lang] }}</p>
+              <p class="stack">{{ project.stack }}</p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+        <h3 class="sites-heading">{{ t.sites }}</h3>
+        <div class="products">
+          {% for product in site.data.products %}
+          <a href="{{ product.url }}"><span>{{ product.name }} <svg class="icon" aria-hidden="true"><use href="#out"/></svg></span>
+            <p>{{ product[lang] }}</p>
+          </a>
+          {% endfor %}
         </div>
       </div>
     </section>
-    <section class="wrap block" id="projects">
-      <div class="section-head">
-        <h2>{{ t.projects_title }}</h2>
-        <a class="text-link" href="{{ site.github_profile }}?tab=repositories">{{ t.explore }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
-      <div class="cases">
-        {% for project in site.data.selected %}
-        <details>
-          <summary>
-            <svg class="icon project-icon" aria-hidden="true"><use href="#{{ project.icon }}"/></svg>
-            <span class="project-name">{{ project.name }}</span>
-            <span class="project-summary">{{ project.summary[lang] }}</span>
-            <span class="plus" aria-hidden="true"></span>
-          </summary>
-          <div class="case-content">
-            <p>{{ project.text[lang] }}</p>
-            <p class="stack">{{ project.stack }}</p>
-            {% if project.url %}<a class="text-link" href="{{ project.url }}">{{ t.code }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>{% endif %}
-          </div>
-        </details>
-        {% endfor %}
-      </div>
-      <div class="other-work">
-        <h3>{{ t.collaborations }}</h3>
-        <a class="text-link" href="https://barplayadeporcia.es/">Bar Playa de Porcía<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-        <a class="text-link" href="https://carlosmenendezmartinez.itch.io/mar-de-dudas">Mar de Dudas<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
-    </section>
-    <section class="education block" id="education">
-      <div class="wrap">
-        <h2>{{ t.education_title }}</h2>
-        <div class="study">
-          <div><h3>{{ t.uni }}</h3><p>{{ t.study }}</p><p>{{ t.languages }}</p></div>
-          <div><h3>{{ t.records }}</h3><p>{{ t.training }}</p>
-            <a class="text-link" href="{{ site.training }}">{{ t.courses }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
-          </div>
+    <section class="wrap section" id="education">
+      <h2>{{ t.education_title }}</h2>
+      <div class="education">
+        <div><h3>{{ t.uni }}</h3><p>{{ t.study }}</p><p>{{ t.languages }}</p></div>
+        <div><h3>{{ t.records }}</h3><p>{{ t.training }}</p>
+          <a class="text-link" href="{{ site.training }}">{{ t.courses }}<svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
         </div>
       </div>
     </section>
   </main>
   <footer id="contact">
     <div class="wrap">
-      <div class="section-head"><h2>{{ t.talk }}</h2><a class="button" href="mailto:{{ site.email }}?subject={{ t.subject | replace: ' ', '%20' }}"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>{{ t.cv }}</a></div>
+      <div class="section-head"><h2>{{ t.talk }}</h2><a class="button" href="mailto:{{ site.email }}"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>{{ t.mail }}</a></div>
       <div class="email"><a href="mailto:{{ site.email }}">{{ site.email }}</a>
         <button hidden type="button" id="copy-email" aria-label="{{ t.copy }}" title="{{ t.copy }}" data-confirm="{{ t.copied }}"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button><span role="status"></span>
       </div>
-      <div class="footline"><span>© {{ site.title }}</span><a href="{{ site.linkedin_profile }}">LinkedIn</a><a href="{{ site.github_profile }}">GitHub</a><a href="#landing" aria-label="{{ t.back }}"><svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+      <div class="footline"><span>© {{ site.title }}</span><a href="{{ site.linkedin_profile }}">LinkedIn</a><a href="{{ site.github_profile }}">GitHub</a>
+        <div class="cv-links">{{ t.public }} {% for code in site.data.portfolio %}<a href="/assets/cv/{{ code[0] }}/Alejandro-Iglesias-Calvo-CV.pdf" hreflang="{{ code[0] }}" download aria-label="{{ code[1].general }}">{{ code[0] | upcase }}</a>{% endfor %}</div>
+        <a href="#landing" aria-label="{{ t.back }}"><svg class="icon flip" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
     </div>
   </footer>
 </body>

@@ -8,5 +8,7 @@ node_modules
 .jekyll-metadata
 vendor
 
-# Local CVs are available on request only.
-/assets/resources/*.pdf
+# Keep private CVs out of the repository. Only the two public downloads are approved.
+/assets/**/*.pdf
+!/assets/cv/es/Alejandro-Iglesias-Calvo-CV.pdf
+!/assets/cv/en/Alejandro-Iglesias-Calvo-CV.pdf
