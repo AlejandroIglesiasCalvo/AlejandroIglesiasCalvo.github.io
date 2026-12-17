@@ -24,35 +24,101 @@ document.querySelector('header').addEventListener('focusout', event => {
   if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMenu(false);
 });
 
-const choices = document.querySelectorAll('[data-choice]');
-const views = document.querySelectorAll('[data-view]');
-const languages = document.querySelectorAll('[data-language]');
+// Keep query values inside the site’s six approved views.
+const one = (selector, root = document) => root.querySelector(selector);
+const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const choices = all('[data-choice]');
+const cases = all('[data-case]');
+const overview = {
+  title: one('#role').textContent,
+  bio: one('#summary').textContent,
+  cases: cases.map(button => button.dataset.case).join(' ')
+};
+
 function refreshLinks() {
   const url = new URL(location.href);
-  for (const link of languages) {
+  for (const link of all('[data-language]')) {
     link.href = (link.dataset.language === 'en' ? '/en/' : '/') + url.search + url.hash;
   }
 }
-function selectFocus(key) {
-  for (const button of choices) button.setAttribute('aria-pressed', String(button.dataset.choice === key));
-  for (const text of views) text.hidden = text.dataset.view !== key;
+
+function showCase(id) {
+  for (const button of cases) {
+    const active = button.dataset.case === id;
+    button.setAttribute('aria-pressed', String(active));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+  }
+}
+
+for (const button of cases) {
+  button.addEventListener('click', () => showCase(button.dataset.case));
+}
+one('#case-choices').hidden = false;
+
+for (const pipeline of all('.pipeline')) {
+  const steps = all('button', pipeline);
+  function showStep(selected) {
+    for (const button of steps) {
+      button.setAttribute('aria-pressed', String(button === selected));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
+    }
+  }
+  for (const button of steps) button.addEventListener('click', () => showStep(button));
+  showStep(steps[0]);
+  pipeline.hidden = false;
+}
+
+function loadFocus() {
+  const requested = new URL(location.href).searchParams.get('focus');
+  const key = requested === 'architecture' ? 'lead' : requested;
+  const selected = choices.find(button => button.dataset.choice === key);
+  const view = selected?.dataset || overview;
+  for (const button of choices) button.setAttribute('aria-pressed', String(button === selected));
+  one('#role').textContent = view.title;
+  one('#summary').textContent = view.bio;
+  for (const text of all('[data-view]')) {
+    text.hidden = text.dataset.view !== (selected?.dataset.choice || 'backend');
+  }
+  const order = view.cases.split(' ');
+  for (const id of order) one('#case-choices').append(cases.find(button => button.dataset.case === id));
+  showCase(order[0]);
   refreshLinks();
 }
-function loadFocus() {
-  selectFocus(new URL(location.href).searchParams.get('focus') === 'backend' ? 'backend' : 'architecture');
-}
+
 for (const button of choices) {
   button.addEventListener('click', () => {
     const next = new URL(location.href);
-    next.searchParams.set('focus', button.dataset.choice);
+    if (button.getAttribute('aria-pressed') === 'true') next.searchParams.delete('focus');
+    else next.searchParams.set('focus', button.dataset.choice);
     history.replaceState(null, '', next);
-    selectFocus(button.dataset.choice);
+    loadFocus();
   });
 }
+one('.focus-bar').hidden = false;
 loadFocus();
-document.querySelector('.switch').hidden = false;
 window.addEventListener('hashchange', refreshLinks);
 window.addEventListener('popstate', loadFocus);
+
+const nodes = all('[data-node]');
+let activeIndex = 0;
+function selectNode(index) {
+  activeIndex = (index + nodes.length) % nodes.length;
+  const node = nodes[activeIndex];
+  for (const button of nodes) {
+    button.setAttribute('aria-pressed', String(button === node));
+    document.getElementById('node-' + button.dataset.node).classList.toggle('active', button === node);
+  }
+  one('#node-detail').textContent = node.dataset.text;
+  one('#counter').textContent = (activeIndex + 1) + ' / ' + nodes.length;
+}
+nodes.forEach((button, index) => {
+  button.disabled = false;
+  button.addEventListener('click', () => selectNode(index));
+});
+one('#previous').addEventListener('click', () => selectNode(activeIndex - 1));
+one('#next').addEventListener('click', () => selectNode(activeIndex + 1));
+one('.controls').hidden = false;
+selectNode(0);
 
 const copyButton = document.querySelector('#copy-email');
 if (navigator.clipboard?.writeText) {
