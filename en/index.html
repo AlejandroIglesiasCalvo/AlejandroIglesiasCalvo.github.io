@@ -397,7 +397,7 @@
               <svg class="icon" aria-hidden="true"><use href="#right"/></svg>
             </button>
             
-            <button type="button" data-case="agents" aria-pressed="false" aria-controls="case-agents">
+            <button type="button" data-case="agents" data-robot-demo aria-pressed="false" aria-controls="case-agents">
               <svg class="icon" aria-hidden="true"><use href="#chip"/></svg>Agents and models
               <svg class="icon" aria-hidden="true"><use href="#right"/></svg>
             </button>
@@ -407,7 +407,7 @@
               <svg class="icon" aria-hidden="true"><use href="#right"/></svg>
             </button>
             
-            <button type="button" data-case="rocky" aria-pressed="false" aria-controls="case-rocky">
+            <button type="button" data-case="rocky" data-robot-demo aria-pressed="false" aria-controls="case-rocky">
               <svg class="icon" aria-hidden="true"><use href="#robot"/></svg>Robotics
               <svg class="icon" aria-hidden="true"><use href="#right"/></svg>
             </button>
@@ -587,6 +587,18 @@
               <p class="stack">Microsoft Foundry, Azure Layout, TypeScript</p>
             </article>
             
+            <figure id="robot-demo">
+              <video controls playsinline muted preload="none" width="576" height="1024"
+                     poster="/assets/site/quadruped.webp" src="/assets/site/quadruped.mp4"
+                     aria-labelledby="robot-title" aria-describedby="robot-description">
+                <a href="/assets/site/quadruped.mp4">Open the MP4 video</a>
+              </video>
+              <figcaption>
+                <strong id="robot-title">Quadruped motion test</strong>
+                <span>4.8 s · No audio</span>
+                <span id="robot-description">The quadruped extends its legs to raise its body, then returns to its starting position.</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
         <h3 class="sites-heading">Live websites</h3>
