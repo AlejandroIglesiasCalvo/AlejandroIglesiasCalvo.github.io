@@ -17,6 +17,7 @@
     en: Customers could review documents in a tenant-isolated portal. I integrated Stripe with signature verification and duplicate event detection. The service has since been retired.
   stack: Next.js, FastAPI, .NET, Supabase, Stripe, OpenAI Codex
 - id: agents
+  robot_demo: true
   name: {es: Agentes y modelos, en: Agents and models}
   icon: chip
   title: {es: Memoria y control de costes en agentes, en: Agent memory and token usage}
@@ -53,6 +54,7 @@
     en: I can trace a Git revision to the deployed version and check whether the application delivers the expected service.
   stack: K3s, Argo CD, Helm, Kustomize, OpenTelemetry, OpenObserve
 - id: rocky
+  robot_demo: true
   name: {es: Robótica, en: Robotics}
   icon: robot
   title: {es: Rocky y el control remoto seguro, en: Remote control for Rocky}

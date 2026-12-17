@@ -156,7 +156,7 @@
         <div class="explorer">
           <div id="case-choices" role="group" aria-label="{{ t.cases }}" hidden>
             {% for project in site.data.selected %}
-            <button type="button" data-case="{{ project.id }}" aria-pressed="false" aria-controls="case-{{ project.id }}">
+            <button type="button" data-case="{{ project.id }}"{% if project.robot_demo %} data-robot-demo{% endif %} aria-pressed="false" aria-controls="case-{{ project.id }}">
               <svg class="icon" aria-hidden="true"><use href="#{{ project.icon }}"/></svg>{{ project.name[lang] }}
               <svg class="icon" aria-hidden="true"><use href="#right"/></svg>
             </button>
@@ -181,6 +181,18 @@
               <p class="stack">{{ project.stack }}</p>
             </article>
             {% endfor %}
+            <figure id="robot-demo">
+              <video controls playsinline muted preload="none" width="576" height="1024"
+                     poster="/assets/site/quadruped.webp" src="/assets/site/quadruped.mp4"
+                     aria-labelledby="robot-title" aria-describedby="robot-description">
+                <a href="/assets/site/quadruped.mp4">{{ t.robot_open }}</a>
+              </video>
+              <figcaption>
+                <strong id="robot-title">{{ t.robot_demo }}</strong>
+                <span>{{ t.robot_duration }}</span>
+                <span id="robot-description">{{ t.robot_description }}</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
         <h3 class="sites-heading">{{ t.sites }}</h3>

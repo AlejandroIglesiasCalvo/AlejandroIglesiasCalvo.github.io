@@ -29,6 +29,7 @@ const one = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 const choices = all('[data-choice]');
 const cases = all('[data-case]');
+const robotDemo = one('#robot-demo');
 const overview = {
   title: one('#role').textContent,
   bio: one('#summary').textContent,
@@ -43,6 +44,10 @@ function refreshLinks() {
 }
 
 function showCase(id) {
+  const selected = cases.find(button => button.dataset.case === id);
+  const player = one('video', robotDemo);
+  if (!player.paused) player.pause();
+  robotDemo.hidden = !selected.hasAttribute('data-robot-demo');
   for (const button of cases) {
     const active = button.dataset.case === id;
     button.setAttribute('aria-pressed', String(active));
@@ -51,7 +56,14 @@ function showCase(id) {
 }
 
 for (const button of cases) {
-  button.addEventListener('click', () => showCase(button.dataset.case));
+  button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    url.searchParams.set('case', button.dataset.case);
+    history.replaceState(null, '', url);
+    showCase(button.dataset.case);
+    refreshLinks();
+  });
 }
 one('#case-choices').hidden = false;
 
@@ -69,7 +81,8 @@ for (const pipeline of all('.pipeline')) {
 }
 
 function loadFocus() {
-  const requested = new URL(location.href).searchParams.get('focus');
+  const params = new URL(location.href).searchParams;
+  const requested = params.get('focus');
   const key = requested === 'architecture' ? 'lead' : requested;
   const selected = choices.find(button => button.dataset.choice === key);
   const view = selected?.dataset || overview;
@@ -81,13 +94,15 @@ function loadFocus() {
   }
   const order = view.cases.split(' ');
   for (const id of order) one('#case-choices').append(cases.find(button => button.dataset.case === id));
-  showCase(order[0]);
+  const project = params.get('case');
+  showCase(order.includes(project) ? project : order[0]);
   refreshLinks();
 }
 
 for (const button of choices) {
   button.addEventListener('click', () => {
     const next = new URL(location.href);
+    next.searchParams.delete('case');
     if (button.getAttribute('aria-pressed') === 'true') next.searchParams.delete('focus');
     else next.searchParams.set('focus', button.dataset.choice);
     history.replaceState(null, '', next);

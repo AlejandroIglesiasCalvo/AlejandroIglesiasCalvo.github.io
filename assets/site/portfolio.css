@@ -120,6 +120,19 @@ p.stack {margin-top:16px;color:var(--sea);font-size:14px;line-height:1.7;font-we
 #case-choices button[aria-pressed=true] .icon:last-child {opacity:1}
 .study h3 {font-size:clamp(24px,2.1vw,32px);line-height:1.28;margin-bottom:12px}
 .study:not([hidden])+.study:not([hidden]) {margin-top:36px}
+#robot-demo {width:min(100%,260px);margin:24px auto 0}
+#robot-demo video {display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:12px;background:var(--ink)}
+#robot-demo figcaption {margin-top:12px;font-size:14px;line-height:1.55;color:var(--body)}
+#robot-title {display:block;font-size:16px;color:var(--ink)}
+#robot-description {display:block;margin-top:5px}
+@media(min-width:1050px), (min-width:745px) and (max-width:860px) {
+  #case-choices:not([hidden])+#cases:has(#robot-demo:not([hidden])) {
+    display:grid;grid-template-columns:minmax(0,1fr) clamp(208px,18vw,248px);gap:clamp(20px,2.4vw,36px)
+  }
+  #case-choices:not([hidden])+#cases #robot-demo {margin:0}
+  #cases:has(#robot-demo:not([hidden])) .pipeline {flex-wrap:wrap;gap:7px}
+  #cases:has(#robot-demo:not([hidden])) .pipeline button {padding:10px 12px}
+}
 .pipeline {gap:12px;margin:25px 0 12px}
 .pipeline button {color:var(--sea);background:white;border:1px solid #b1c9d2;border-radius:7px;font-size:15px;font-weight:720;padding:12px 19px}
 .pipeline button:hover {border-color:var(--sea)}

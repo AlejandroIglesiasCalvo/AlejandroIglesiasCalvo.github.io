@@ -25,6 +25,10 @@ es:
   projects_title: Ingeniería en práctica
   independent: Desde 2023 desarrollo y opero productos propios en paralelo a mi trabajo en empresas.
   cases: Casos técnicos
+  robot_demo: Prueba de movimiento
+  robot_duration: 4,8 s · Sin audio
+  robot_description: El cuadrúpedo extiende las patas para elevar el cuerpo y vuelve a la posición inicial.
+  robot_open: Abrir el vídeo en MP4
   outcome: Resultado
   inspect: Explorar el sistema
   sites: Webs en producción
@@ -73,6 +77,10 @@ en:
   projects_title: Engineering in practice
   independent: Since 2023, I’ve built and operated independent projects alongside my professional roles.
   cases: Case studies
+  robot_demo: Quadruped motion test
+  robot_duration: 4.8 s · No audio
+  robot_description: The quadruped extends its legs to raise its body, then returns to its starting position.
+  robot_open: Open the MP4 video
   outcome: Outcome
   inspect: Explore the system
   sites: Live websites
